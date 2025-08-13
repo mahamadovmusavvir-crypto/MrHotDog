@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MrHotdog — Hotdoglar va Menyu</title>
+  <meta name="description" content="MrHotdog — mazali hotdoglar menyusi. Mobilga mos, tezkor buyurtma va aloqa sahifasi." />
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --accent:#ff6b00;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071029 0%,#071722 60%);color:#e6eef8}
+    .container{max-width:1100px;margin:24px auto;padding:16px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff9b3d);display:flex;align-items:center;justify-content:center;font-weight:700;color:#082030}
+    h1{font-size:1.125rem;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:0.95rem}
+
+    /* Nav */
+    nav{display:flex;gap:8px}
+    .btn{background:transparent;border:1px solid transparent;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn:hover{opacity:0.95}
+    .btn-outline{border:1px solid rgba(255,255,255,0.06)}
+    .btn-primary{background:var(--accent);color:#071522;border:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+    .hero-card{background:var(--card);padding:18px;border-radius:16px;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    .hero h2{margin:0 0 8px 0}
+    .hero p{color:var(--muted);margin:0 0 12px 0}
+
+    /* Hotdog list */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:12px;border:1px solid rgba(255,255,255,0.03)}
+    .thumb{height:140px;border-radius:10px;background-size:cover;background-position:center;margin-bottom:10px}
+    .title{font-weight:700;margin:0 0 6px 0}
+    .desc{color:var(--muted);font-size:0.92rem;margin:0 0 8px 0}
+    .price{font-weight:800}
+    .card-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+    /* Floating cart */
+    .cart-btn{position:fixed;right:18px;bottom:18px;background:var(--accent);border:none;border-radius:12px;padding:12px 16px;color:#071522;font-weight:800;box-shadow:0 8px 30px rgba(255,107,0,0.18);cursor:pointer}
+
+    /* Contact page */
+    .hidden{display:none}
+    .contact-card{background:var(--glass);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      header{gap:8px}
+      .logo{width:48px;height:48px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">MH</div>
+        <div>
+          <h1>MrHotdog</h1>
+          <p class="lead">Uyda pishgandek — tez va mazali hotdoglar</p>
+        </div>
+      </div>
+       <nav>
+      <a href="2.html">Bosh sahifa</a>
+      <a href="menyu2.html">Menyu</a>
+        <button class="btn btn-primary" id="orderNow">Buyurtma berish</button>
+      </nav>
+    </header>
+
+    <!-- Home / Menu / Contact views -->
+    <main>
+      <section id="view-home" class="view">
+        <div class="hero">
+          <div class="hero-card">
+            <h2>Hotdoglarimiz bilan tanishing</h2>
+            <p>Eng mashhur hotdoglar — sifatli non, yangi kolbasa va maxfiy sous. Mobilga mos sayt, tez buyurtma va telefon orqali aloqa.</p>
+            <ul>
+              <li>Tez tayyorlanadi — 5 dan 15 daqiqagacha</li>
+              <li>Yetkazib berish mavjud</li>
+              <li>Maxsus arzon combo takliflari</li>
+            </ul>
+          </div>
+
+          <aside class="hero-card">
+            <h3>Bugungi taklif</h3>
+            <p class="desc">Har o'n ikkinchi buyurtmaga - bepul ichimlik!</p>
+            <div style="margin-top:12px">
+              <strong>Telefon:</strong>
+              <div style="margin-top:8px;font-weight:800">+998 97 620 04 10</div>
+            </div>
+            <div style="margin-top:12px">
+              <strong>Manzil:</strong>
+              <div class="desc">Toshkent, Chilonzor</div>
+            </div>
+          </aside>
+        </div>
+
+        <h3 style="margin-top:18px">Eng mashhurlari</h3>
+        <div class="grid" id="popular-list"></div>
+      </section>
+
+      <section id="view-menu" class="view hidden">
+        <h2>Menyu</h2>
+        <div class="grid" id="menu-list"></div>
+      </section>
+
+      <section id="view-contact" class="view hidden">
+        <h2>Aloqa</h2>
+        <div class="contact-card">
+          <p class="desc">Telefon orqali buyurtma: <strong>+998 97 620 04 10</strong></p>
+          <p class="desc">Yoki xabar yuboring:</p>
+          <form id="contactForm">
+            <div style="display:flex;gap:8px;margin-bottom:8px">
+              <input required placeholder="Ismingiz" name="name" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+              <input required placeholder="Telefon" name="phone" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+            </div>
+            <textarea required name="message" placeholder="Xabar..." style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit"></textarea>
+            <div style="margin-top:8px;display:flex;justify-content:flex-end">
+              <button class="btn btn-primary" type="submit">Yuborish</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button class="cart-btn" id="cartBtn">Savat (0)</button>
+
+  <template id="card-tpl">
+    <div class="card">
+      <div class="thumb" data-thumb></div>
+      <h4 class="title" data-title></h4>
+      <p class="desc" data-desc></p>
+      <div class="card-footer">
+        <div class="price" data-price></div>
+        <div>
+          <button class="btn btn-outline" data-view="details">Batafsil</button>
+          <button class="btn btn-primary" data-action="add">Qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    // Ma'lumotlar — kerak bo'lsa o'zgartiring
+    const HOTDOGS = [
+      {id:1,title:'Classic Hotdog',desc:'Issiq kolbasa, xomroq non, ketchup va mayonez',price:12000,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAHgyMwVRd174tlvzETIgPoKQ3mT8ejvxy6g&s'},
+      {id:2,title:'Cheese Blast',desc:'Sariq pishloq, karam va maxfiy sous',price:16000,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLK_9z_TByjmBcBv_753vFlQliE4am5UMzRg&s'},
+      {id:3,title:'Spicy Fire',desc:'Achchiq sous, jalapeno, piyoz',price:17000,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTawQwurt4X5Z3xGz5OY_0Mu98TeTuMuzzUCg&s'},
+      {id:4,title:'BBQ Deluxe',desc:'BBQ sous, piyoz, bekon',price:20000,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMD5hM0RfNykGRi2pa7VBwWkGDvLuCV-9Dkg&s'},
+      {id:5,title:'Veggie Love',desc:'Sabzavotlar, avokado va maxsus sous (vegan)',price:15000,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpTbGmpsI9JdpwnfjleTnms-QvhmrrLFneZQ&s'}
+    ];
+
+    // Router-ish
+    const views = {home:document.getElementById('view-home'),menu:document.getElementById('view-menu'),contact:document.getElementById('view-contact')};
+    function show(route){
+      Object.values(views).forEach(v=>v.classList.add('hidden'));
+      views[route].classList.remove('hidden');
+      // update popular when home
+      if(route==='home') renderList('popular-list', HOTDOGS.slice(0,3));
+      if(route==='menu') renderList('menu-list', HOTDOGS);
+    }
+
+    document.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.route)));
+    document.getElementById('orderNow').addEventListener('click',()=>show('contact'));
+
+    // Render helper
+    function renderList(containerId, items){
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      const tpl = document.getElementById('card-tpl');
+      items.forEach(item=>{
+        const node = tpl.content.cloneNode(true);
+        node.querySelector('[data-title]').textContent = item.title;
+        node.querySelector('[data-desc]').textContent = item.desc;
+        node.querySelector('[data-price]').textContent = item.price.toLocaleString() + ' UZS';
+        node.querySelector('[data-thumb]').style.backgroundImage = `url(${item.img})`;
+        node.querySelector('[data-action]').addEventListener('click',()=> addToCart(item));
+        node.querySelector('[data-view]').addEventListener('click',()=> alert(item.title + '\n\n' + item.desc + '\n\nNarx: ' + item.price.toLocaleString() + ' UZS'));
+        container.appendChild(node);
+      });
+    }
+
+    // Cart
+    const cart = [];
+    const cartBtn = document.getElementById('cartBtn');
+    function addToCart(item){
+      const found = cart.find(c=>c.id===item.id);
+      if(found) found.qty++;
+      else cart.push({...item,qty:1});
+      updateCartUI();
+      // small feedback
+      cartBtn.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:220});
+    }
+    function updateCartUI(){
+      const totalQty = cart.reduce((s,c)=>s+c.qty,0);
+      cartBtn.textContent = `Savat (${totalQty})`;
+    }
+    cartBtn.addEventListener('click',()=>{
+      if(cart.length===0) return alert('Savat bo\'sh — bir nechta hotdog qo\'shing!');
+      // build order summary
+      const lines = cart.map(c=>`${c.title} x${c.qty} — ${ (c.price*c.qty).toLocaleString() } UZS`);
+      const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+      const confirmOrder = confirm(lines.join('\n') + '\n\nJami: ' + total.toLocaleString() + ' UZS\n\nBuyurtma tasdiqlansinmi?');
+      if(confirmOrder){
+        alert('Rahmat! Buyurtmangiz qabul qilindi.');
+        cart.length = 0; updateCartUI();
+      }
+    });
+
+    // Contact form handler (demo only)
+    document.getElementById('contactForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      alert('Rahmat, ' + fd.get('name') + '! Xabaringiz qabul qilindi. Tez orada bog\'lanamiz.');
+      e.target.reset();
+    });
+
+    // Init
+    show('home');
+  </script>
+</body>
+</html>
